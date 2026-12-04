@@ -1,5 +1,13 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pageTitle = "Astro Tutor";
+
 ---
+
+<BaseLayout pageTitle={pageTitle}>
+  <h2>My awesome blog subtitle</h2>
+</BaseLayout>
 
 <html lang="en">
 	<head>
@@ -8,14 +16,27 @@
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
+		<title>{pageTitle}</title>
 	</head>
 	<body>
 
-  <a href="/">Home</a>
-  <a href="/about/">About</a>
-  <a href="/blog/">Blog</a>
+<Navigation />
 
-		<h1>Boogie Town</h1>
+		<h1>{pageTitle}</h1>
+
+	    <Footer />
+
+				  <script>
+    const menu = document.querySelector('.menu');
+
+    menu?.addEventListener('click', () => {
+      const isExpanded = menu.getAttribute('aria-expanded') === 'true';
+      menu.setAttribute('aria-expanded', `${!isExpanded}`);
+    });
+
+	    import "../scripts/menu.js";
+  </script>
+
+
 	</body>
 </html>
